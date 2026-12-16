@@ -1,0 +1,57 @@
+.head .back{margin-left:auto;border-bottom:1px solid currentColor}
+.breadcrumb,.byline{font-size:var(--small);font-weight:530}
+.breadcrumb{display:inline-block;margin:2em 0 .8em}
+.byline{margin-bottom:1.15em}
+article{padding:clamp(24px,3.5vw,56px) 0 var(--space)}
+article h1{font-size:clamp(40px,4.8vw,76px);letter-spacing:-.05em;line-height:1.03;text-wrap:balance}
+article h2{font-size:clamp(31px,3.28vw,53px);text-wrap:balance}
+article p{line-height:1.56}
+article p+p{margin-top:.85em}
+article p a,article li a,.breadcrumb:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+footer{border-top:1px solid var(--rule)}
+.cover,.climate,.cases li{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.cover{grid-template-columns:54% 40%;gap:6%}
+.cover img{aspect-ratio:1.07;height:auto}
+.cover h1{margin-bottom:.42em}
+.cover p{max-width:32em}
+.climate{margin-block:var(--space);padding:clamp(28px,3.5vw,64px);color:#f3f2eb;background:#103c48}
+.climate strong{font:600 clamp(56px,6.8vw,110px)/1 Caveat,cursive;display:block;color:var(--yellow);margin-bottom:.16em;letter-spacing:-.04em}
+.climate span{display:block;font-weight:530;font-size:var(--body);max-width:21em;padding-right:1em}
+.climate p,.cases p{font-size:clamp(17px,1.3vw,22px)}
+.cases ol{list-style:none;counter-reset:reasons;padding:0;margin-top:clamp(28px,3vw,54px)}
+.cases li{align-items:start;padding:clamp(26px,3vw,48px) 0;border-top:1px solid var(--rule)}
+.cases li h3{display:flex;gap:.6em;align-items:baseline;padding-right:1.4em;font-size:clamp(24px,2.3vw,35px);line-height:1.09;letter-spacing:-.035em;font-weight:640}
+.cases li h3:before{counter-increment:reasons;content:counter(reasons,decimal-leading-zero);font:600 1.23em/1 Caveat,cursive;color:#2b6181}
+.note,.diagnosis,.references{margin:clamp(28px,3vw,54px) auto 0;max-width:960px}
+.note{border-left:5px solid #ce9222;padding:clamp(22px,2.8vw,48px);background:#eae5d7}
+.diagnosis,.references{padding-top:clamp(22px,2.7vw,42px)}
+.note h2,.diagnosis h2,.references h2{margin-bottom:.65em;font-size:clamp(28px,2.65vw,43px)}
+.diagnosis blockquote{margin:1.15em 0 .9em;padding-left:.95em;border-left:2px solid var(--deep);font-size:clamp(21px,2vw,32px)}
+.diagnosis .uline{font-size:var(--body)}
+.references{border-top:1px solid var(--rule);margin-top:var(--space)}
+.references h2{font-size:clamp(24px,2vw,32px)}
+.references ul{margin:0;padding-left:1.3em;font-size:var(--small);line-height:1.5}
+.references li+li{margin-top:.7em}
+.notice{max-width:900px;margin-inline:auto;overflow-wrap:anywhere}
+.notice h1{font-size:clamp(35px,4.1vw,64px);margin-bottom:.55em}
+.notice h2{font-size:clamp(25px,2.4vw,38px);margin:1.45em 0 .55em}
+.notice .tel{font-size:1em}
+.further{font-size:var(--small)}
+@media(max-width:760px){
+ .head .back{display:none}
+ .breadcrumb{margin-top:1.5em}
+ .cover,.climate,.cases li{grid-template-columns:100%;gap:20px}
+ article p,.cases p,.climate p{font-size:16px}
+ .byline{font-size:14px}
+ .cover img{aspect-ratio:1.5}
+ .cover h1{font-size:clamp(34px,9vw,50px)}
+ .notice h1{font-size:clamp(24px,6.7vw,38px)}
+ .climate{margin:36px auto;padding:20px}
+ .climate span,.cases li h3{padding-right:0}
+ .cases li{gap:12px}
+ .cases li h3{font-size:23px}
+ .cases h2{font-size:28px}
+ .note{margin-top:10px;padding:20px 16px}
+ .note h2,.diagnosis h2{font-size:25px}
+ .diagnosis .uline{font-size:16px}
+}

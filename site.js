@@ -117,17 +117,3 @@ displayReview(0)
 find('.quotes').setAttribute('aria-live', 'polite')
 find('.review-nav .prev').onclick = () => displayReview(review - 1)
 find('.review-nav .next').onclick = () => displayReview(review + 1)
-
-// Keep one contact visible on phones without covering another WhatsApp button.
-if ('IntersectionObserver' in window) {
-  const floating = find('.floating')
-  const shown = new Set()
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) shown.add(entry.target)
-      else shown.delete(entry.target)
-    }
-    floating.classList.toggle('visible', !shown.size)
-  }, {rootMargin: '0px 0px 20px 0px'})
-  document.querySelectorAll('.hero, .ask, #contact, footer').forEach(el => observer.observe(el))
-}
