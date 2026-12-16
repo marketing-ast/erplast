@@ -2,6 +2,24 @@
 <html lang="ru-KZ">
 <head>
   <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function setMeasurementConsent(command, value) {
+      gtag('consent', command, {
+        ad_storage: value, analytics_storage: value,
+        ad_user_data: value, ad_personalization: 'denied'
+      });
+    }
+    let measurementChoice;
+    try { measurementChoice = localStorage.getItem('erplast.measurement'); } catch {}
+    setMeasurementConsent('default', measurementChoice === 'granted' ? 'granted' : 'denied');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
+  <script>
+    gtag('js', new Date());
+  </script>
+  <script defer src="measurement.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ремонт и утепление пластиковых окон в Астане — Erplast</title>
   <meta name="description" content="Ремонт окон и балконных дверей в Астане. Регулировка, замена уплотнителя и фурнитуры, герметизация швов. Смета до начала работ, гарантия 12 месяцев.">
@@ -52,6 +70,12 @@
         "@id": "https://marketing-ast.github.io/erplast/#services",
         "url": "https://marketing-ast.github.io/erplast/",
         "name": "Ремонт и утепление окон в Астане",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
         "serviceType": [
           "Регулировка окон и балконных дверей",
           "Замена уплотнителей",
@@ -128,6 +152,13 @@
       <button class="enlarge" aria-label="Увеличить смету" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6v10M6 11h10M21 21l-4-4M20 11a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></button>
     </div>
   </section>
+  <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
+    <p>Разрешить Google использовать cookie для оценки рекламы и переходов к звонку и WhatsApp? <a href="privacy/#google">Подробнее</a></p>
+    <div>
+      <button type="button" value="denied">Отказаться</button>
+      <button type="button" value="granted">Разрешить</button>
+    </div>
+  </aside>
   <section class="catalog block" id="services">
     <div class="wrap">
       <div class="pair caption">
@@ -305,7 +336,7 @@
     <div class="wrap pair">
       <div>
         <h2>Верните себе<br>место у окна.</h2>
-        <p>Пришлите фото окна и напишите, в каком районе Астаны вы живёте. Подскажем, что проверить, и договоримся о времени выезда.</p>
+        <p>Пришлите фото окна и напишите, в каком районе Астаны вы живёте. Выезжаем по городу круглосуточно.</p>
         <a class="uline" href="#whatsapp">Перейти к кнопке WhatsApp <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
         <a class="tel" href="tel:+77783457662">+7 778 345 76 62</a>
       </div>
@@ -319,6 +350,7 @@
     <span>© Erplast, 2019 · Астана, Казахстан</span>
   </div>
   <div class="foot-links">
+    <button type="button" data-settings hidden>Настройки cookie</button>
     <a href="pochemu-duet-iz-okna/">Почему дует из окна</a>
     <a href="privacy/">Конфиденциальность и обработка данных</a>
   </div>

@@ -2,6 +2,24 @@
 <html lang="ru-KZ">
 <head>
   <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    function setMeasurementConsent(command, value) {
+      gtag('consent', command, {
+        ad_storage: value, analytics_storage: value,
+        ad_user_data: value, ad_personalization: 'denied'
+      });
+    }
+    let measurementChoice;
+    try { measurementChoice = localStorage.getItem('erplast.measurement'); } catch {}
+    setMeasurementConsent('default', measurementChoice === 'granted' ? 'granted' : 'denied');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
+  <script>
+    gtag('js', new Date());
+  </script>
+  <script defer src="../measurement.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Почему дует из пластиковых окон в Астане — 5 причин | Erplast</title>
   <meta name="description" content="Как отличить перекос створки от износа уплотнителя, найти проблему у подоконника и понять, когда регулировка не поможет. Памятка Erplast для жителей Астаны.">
@@ -161,6 +179,13 @@
       </section>
     </article>
   </div>
+  <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
+    <p>Разрешить Google использовать cookie для оценки рекламы и переходов к звонку и WhatsApp? <a href="../privacy/#google">Подробнее</a></p>
+    <div>
+      <button type="button" value="denied">Отказаться</button>
+      <button type="button" value="granted">Разрешить</button>
+    </div>
+  </aside>
 </main>
 <footer class="wrap">
   <div class="foot-brand">
@@ -168,6 +193,7 @@
     <span>© Erplast, 2019 · Астана, Казахстан</span>
   </div>
   <div class="foot-links">
+    <button type="button" data-settings hidden>Настройки cookie</button>
     <a href="../pochemu-duet-iz-okna/">Почему дует из окна</a>
     <a href="../privacy/">Конфиденциальность и обработка данных</a>
   </div>
