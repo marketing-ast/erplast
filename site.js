@@ -28,21 +28,21 @@ document.addEventListener('keydown', event => {
   }
 })
 
-function calculate() {
+function replayEstimate() {
   bill.classList.remove('calc')
   void bill.offsetWidth
   bill.classList.add('calc')
 }
-find('.replay').addEventListener('click', calculate)
-if (!reduced.matches) calculate()
+find('.replay').addEventListener('click', replayEstimate)
+if (!reduced.matches) bill.classList.add('calc')
 
-// The dialog reuses the estimate so the two sets of amounts cannot drift apart.
+// The enlarged sheet always shows the completed inspection.
 function showEstimate() {
   const copy = bill.cloneNode(true)
   copy.classList.remove('calc')
   copy.querySelector('button').remove()
   find('.bill-view').replaceChildren(copy)
-  find('#photo-label').textContent = 'Условный пример'
+  find('#photo-label').textContent = 'Пример сметы после осмотра'
   viewer.classList.add('bill-mode')
   viewer.showModal()
 }
