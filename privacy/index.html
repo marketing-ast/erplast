@@ -11,12 +11,13 @@
         ad_user_data: value, ad_personalization: 'denied'
       });
     }
-    const measurementKey = 'erplast.measurement.v2';
+    const measurementKey = 'erplast.measurement.v3';
     let measurementChoice;
     try {
       measurementChoice = localStorage.getItem(measurementKey);
-      // A previous Google-only opt-in did not cover session recording.
-      if (!measurementChoice && localStorage.getItem('erplast.measurement') === 'denied') {
+      // Previous opt-ins did not include Microsoft Clarity. Keep refusals.
+      const previousChoice = localStorage.getItem('erplast.measurement.v2') || localStorage.getItem('erplast.measurement');
+      if (!measurementChoice && previousChoice === 'denied') {
         measurementChoice = 'denied';
       }
     } catch {}
@@ -25,7 +26,7 @@
     gtag('js', new Date());
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
-  <script defer src="../measurement.js?v=2"></script>
+  <script defer src="../measurement.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конфиденциальность и обработка данных — Erplast, Астана</title>
   <meta name="description" content="Как работает сайт Erplast, какие сведения могут попасть в заявку при обращении по телефону и в WhatsApp, как задать вопрос о своих данных.">
@@ -120,8 +121,11 @@
       <h2>Яндекс Метрика и Вебвизор</h2>
       <p>Только с вашего разрешения мы загружаем Яндекс Метрику. Она использует cookie, получает адреса просмотренных страниц, источник перехода, сведения об устройстве и браузере, учитывает нажатия на телефон и WhatsApp. Это помогает понять, какая реклама приводит посетителей и удобно ли пользоваться сайтом.</p>
       <p>Вебвизор записывает действия на страницах Erplast, включая движения курсора, нажатия и прокрутку. Запись содержимого полей отключена. Переписка в WhatsApp и разговоры по телефону в запись не попадают. Данные могут обрабатываться за пределами Казахстана. Подробнее в <a href="https://yandex.ru/legal/confidential/">политике конфиденциальности Яндекса</a>.</p>
+      <h2>Microsoft Clarity</h2>
+      <p>С вашего разрешения Erplast и Microsoft собирают данные о действиях на сайте. Clarity использует аналитические cookie, записывает посещения и строит карты нажатий и прокрутки. Это помогает нам улучшать сайт и оценивать рекламу. Мы передаём названия событий при нажатии на телефон и WhatsApp. Содержание звонков и переписки сервис не получает.</p>
+      <p>Для Clarity отключено разрешение на рекламные cookie. Microsoft может обрабатывать данные за пределами Казахстана. Подробнее о сборе и использовании данных в <a href="https://privacy.microsoft.com/ru-ru/privacystatement">заявлении о конфиденциальности Microsoft</a>.</p>
       <h2>Как изменить выбор</h2>
-      <p>Внизу любой страницы откройте «Настройки cookie». При отказе запись Вебвизора остановится. Связаться с мастером можно при любом выборе. Браузер сохраняет настройку до её изменения или очистки данных сайта.</p>
+      <p>Внизу любой страницы откройте «Настройки cookie». Если отозвать разрешение, страница перезагрузится и запись в Вебвизоре и Clarity остановится. Связаться с мастером можно при любом выборе. Браузер сохраняет настройку до её изменения или очистки данных сайта.</p>
       <h2>При переходе в WhatsApp</h2>
       <p>Кнопка открывает внешний сервис и подставляет приветствие без ваших персональных данных. Вы можете изменить текст или закрыть окно. Сообщение уходит в Erplast только после отправки в мессенджере.</p>
       <p>WhatsApp обрабатывает данные по своим <a href="https://www.whatsapp.com/legal/privacy-policy">правилам конфиденциальности</a>. Использование внешних сервисов может включать передачу данных за пределы Казахстана.</p>
@@ -135,7 +139,7 @@
     </article>
   </div>
   <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
-    <p>Разрешить cookie Google и Яндекс Метрики для оценки рекламы, а также запись действий на сайте в Вебвизоре? <a href="../privacy/#google">Подробнее</a></p>
+    <p>Разрешить cookie Google, Яндекс Метрики и Microsoft Clarity для оценки рекламы и запись действий на сайте в Вебвизоре и Clarity? <a href="../privacy/#google">Подробнее</a></p>
     <div>
       <button type="button" value="denied">Отказаться</button>
       <button type="button" value="granted">Разрешить</button>

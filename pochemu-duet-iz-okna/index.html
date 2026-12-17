@@ -11,12 +11,13 @@
         ad_user_data: value, ad_personalization: 'denied'
       });
     }
-    const measurementKey = 'erplast.measurement.v2';
+    const measurementKey = 'erplast.measurement.v3';
     let measurementChoice;
     try {
       measurementChoice = localStorage.getItem(measurementKey);
-      // A previous Google-only opt-in did not cover session recording.
-      if (!measurementChoice && localStorage.getItem('erplast.measurement') === 'denied') {
+      // Previous opt-ins did not include Microsoft Clarity. Keep refusals.
+      const previousChoice = localStorage.getItem('erplast.measurement.v2') || localStorage.getItem('erplast.measurement');
+      if (!measurementChoice && previousChoice === 'denied') {
         measurementChoice = 'denied';
       }
     } catch {}
@@ -25,7 +26,7 @@
     gtag('js', new Date());
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
-  <script defer src="../measurement.js?v=2"></script>
+  <script defer src="../measurement.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Почему дует из пластиковых окон в Астане — 5 причин | Erplast</title>
   <meta name="description" content="Как отличить перекос створки от износа уплотнителя, найти проблему у подоконника и понять, когда регулировка не поможет. Памятка Erplast для жителей Астаны.">
@@ -189,7 +190,7 @@
     </article>
   </div>
   <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
-    <p>Разрешить cookie Google и Яндекс Метрики для оценки рекламы, а также запись действий на сайте в Вебвизоре? <a href="../privacy/#google">Подробнее</a></p>
+    <p>Разрешить cookie Google, Яндекс Метрики и Microsoft Clarity для оценки рекламы и запись действий на сайте в Вебвизоре и Clarity? <a href="../privacy/#google">Подробнее</a></p>
     <div>
       <button type="button" value="denied">Отказаться</button>
       <button type="button" value="granted">Разрешить</button>
