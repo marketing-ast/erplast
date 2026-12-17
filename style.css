@@ -311,8 +311,12 @@ dialog::backdrop{background:#061f26eb}
  .bill{box-shadow:none}
 }
 
-.measurement:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;padding-block:20px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
-.measurement p{flex:1 1 440px}
+.measurement:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:14px max(5.25%,(100% - 1420px)/2) max(14px,env(safe-area-inset-bottom));width:100%;border-top:1px solid var(--rule);background:var(--paper);font-size:15px;line-height:1.4}
+.measurement p{flex:1 1 420px;font:inherit}
+@media screen and (min-height:530px){
+ .measurement{position:sticky;bottom:0;z-index:6}
+ html:has(.measurement:not([hidden])){scroll-padding-bottom:180px}
+}
 .measurement a,[data-settings]:hover{text-decoration:underline;text-underline-offset:.18em}
 .measurement div{display:flex;flex-wrap:wrap;gap:8px}
 .measurement button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);font-weight:550}

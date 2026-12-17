@@ -11,15 +11,21 @@
         ad_user_data: value, ad_personalization: 'denied'
       });
     }
+    const measurementKey = 'erplast.measurement.v2';
     let measurementChoice;
-    try { measurementChoice = localStorage.getItem('erplast.measurement'); } catch {}
+    try {
+      measurementChoice = localStorage.getItem(measurementKey);
+      // A previous Google-only opt-in did not cover session recording.
+      if (!measurementChoice && localStorage.getItem('erplast.measurement') === 'denied') {
+        measurementChoice = 'denied';
+      }
+    } catch {}
     setMeasurementConsent('default', measurementChoice === 'granted' ? 'granted' : 'denied');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
-  <script>
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
     gtag('js', new Date());
   </script>
-  <script defer src="../measurement.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
+  <script defer src="../measurement.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конфиденциальность и обработка данных — Erplast, Астана</title>
   <meta name="description" content="Как работает сайт Erplast, какие сведения могут попасть в заявку при обращении по телефону и в WhatsApp, как задать вопрос о своих данных.">
@@ -54,7 +60,7 @@
         "@id": "https://erplast.kz/#erplast",
         "name": "Erplast",
         "url": "https://erplast.kz/",
-        "logo": "https://erplast.kz/assets/sign.svg",
+        "logo": "https://erplast.kz/assets/erplast-logo.png",
         "telephone": "+77783457662",
         "areaServed": {
           "@type": "City",
@@ -80,7 +86,10 @@
     ]
   }
   </script>
-  <link rel="icon" href="../assets/sign.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/assets/sign.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../reading.css">
 </head>
@@ -98,7 +107,7 @@
   <div class="wrap">
     <a class="breadcrumb" href="../">← На главную Erplast</a>
     <article class="notice">
-      <p class="byline">Erplast · Астана, Казахстан · <time datetime="2026-12-16">16 декабря 2026</time></p>
+      <p class="byline">Erplast · Астана, Казахстан · <time datetime="2026-12-18">18 декабря 2026</time></p>
       <h1>Конфиденциальность и обработка данных</h1>
       <p>На сайте Erplast можно посмотреть услуги, позвонить или перейти в WhatsApp. Формы заявки, личного кабинета и приёма платежей на сайте нет.</p>
       <h2>При просмотре страниц</h2>
@@ -107,7 +116,12 @@
       <h2 id="google">Google и оценка рекламы</h2>
       <p>На страницах загружается тег Google. Он помогает оценить, сколько посетителей пришли из рекламы и нажали на номер телефона или кнопку WhatsApp. Нажатие не подтверждает, что звонок состоялся или сообщение отправлено. Сайт не передаёт в эти события текст переписки и ваш номер телефона.</p>
       <p>До разрешения и при отказе тегу Google запрещено использовать рекламные и аналитические cookie. При этом Google может получать технические запросы без этих cookie, включая адрес страницы, данные браузера и статус согласия. Если разрешить cookie, Google сможет связать действия на сайте с переходами по рекламе. Персонализация рекламы отключена.</p>
-      <p>Выбор хранится в этом браузере до изменения или очистки данных сайта. Его можно изменить в разделе «Настройки cookie» внизу любой страницы. Это не влияет на возможность связаться с мастером. Подробнее о возможной обработке за пределами Казахстана читайте в <a href="https://policies.google.com/technologies/partner-sites?hl=ru">правилах Google для сайтов партнёров</a>.</p>
+      <p>Подробнее о возможной обработке за пределами Казахстана читайте в <a href="https://policies.google.com/technologies/partner-sites?hl=ru">правилах Google для сайтов партнёров</a>.</p>
+      <h2>Яндекс Метрика и Вебвизор</h2>
+      <p>Только с вашего разрешения мы загружаем Яндекс Метрику. Она использует cookie, получает адреса просмотренных страниц, источник перехода, сведения об устройстве и браузере, учитывает нажатия на телефон и WhatsApp. Это помогает понять, какая реклама приводит посетителей и удобно ли пользоваться сайтом.</p>
+      <p>Вебвизор записывает действия на страницах Erplast, включая движения курсора, нажатия и прокрутку. Запись содержимого полей отключена. Переписка в WhatsApp и разговоры по телефону в запись не попадают. Данные могут обрабатываться за пределами Казахстана. Подробнее в <a href="https://yandex.ru/legal/confidential/">политике конфиденциальности Яндекса</a>.</p>
+      <h2>Как изменить выбор</h2>
+      <p>Внизу любой страницы откройте «Настройки cookie». При отказе запись Вебвизора остановится. Связаться с мастером можно при любом выборе. Браузер сохраняет настройку до её изменения или очистки данных сайта.</p>
       <h2>При переходе в WhatsApp</h2>
       <p>Кнопка открывает внешний сервис и подставляет приветствие без ваших персональных данных. Вы можете изменить текст или закрыть окно. Сообщение уходит в Erplast только после отправки в мессенджере.</p>
       <p>WhatsApp обрабатывает данные по своим <a href="https://www.whatsapp.com/legal/privacy-policy">правилам конфиденциальности</a>. Использование внешних сервисов может включать передачу данных за пределы Казахстана.</p>
@@ -121,7 +135,7 @@
     </article>
   </div>
   <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
-    <p>Разрешить Google использовать cookie для оценки рекламы и переходов к звонку и WhatsApp? <a href="../privacy/#google">Подробнее</a></p>
+    <p>Разрешить cookie Google и Яндекс Метрики для оценки рекламы, а также запись действий на сайте в Вебвизоре? <a href="../privacy/#google">Подробнее</a></p>
     <div>
       <button type="button" value="denied">Отказаться</button>
       <button type="button" value="granted">Разрешить</button>

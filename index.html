@@ -11,15 +11,21 @@
         ad_user_data: value, ad_personalization: 'denied'
       });
     }
+    const measurementKey = 'erplast.measurement.v2';
     let measurementChoice;
-    try { measurementChoice = localStorage.getItem('erplast.measurement'); } catch {}
+    try {
+      measurementChoice = localStorage.getItem(measurementKey);
+      // A previous Google-only opt-in did not cover session recording.
+      if (!measurementChoice && localStorage.getItem('erplast.measurement') === 'denied') {
+        measurementChoice = 'denied';
+      }
+    } catch {}
     setMeasurementConsent('default', measurementChoice === 'granted' ? 'granted' : 'denied');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
-  <script>
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
     gtag('js', new Date());
   </script>
-  <script defer src="measurement.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
+  <script defer src="measurement.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="2YMaeEXk-Z2yGShgoLm715MGFG68ZfbGyjP4Mdoeqzs">
   <title>Ремонт и утепление пластиковых окон в Астане — Erplast</title>
@@ -45,7 +51,7 @@
         "@id": "https://erplast.kz/#erplast",
         "name": "Erplast",
         "url": "https://erplast.kz/",
-        "logo": "https://erplast.kz/assets/sign.svg",
+        "logo": "https://erplast.kz/assets/erplast-logo.png",
         "telephone": "+77783457662",
         "areaServed": {
           "@type": "City",
@@ -100,7 +106,10 @@
     ]
   }
   </script>
-  <link rel="icon" href="assets/sign.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/assets/sign.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" as="font" href="assets/fonts/caveat-cyrillic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=rooms">
   <noscript>
@@ -175,13 +184,6 @@
       <button class="enlarge" aria-label="Увеличить смету" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6v10M6 11h10M21 21l-4-4M20 11a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></button>
     </div>
   </section>
-  <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
-    <p>Разрешить Google использовать cookie для оценки рекламы и переходов к звонку и WhatsApp? <a href="privacy/#google">Подробнее</a></p>
-    <div>
-      <button type="button" value="denied">Отказаться</button>
-      <button type="button" value="granted">Разрешить</button>
-    </div>
-  </aside>
   <section class="catalog block" id="services">
     <div class="wrap">
       <div class="pair caption">
@@ -366,6 +368,13 @@
       <img src="assets/room.webp" width="1122" height="1402" loading="lazy" alt="Кресло у окна с видом на зимнюю Астану">
     </div>
   </section>
+  <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
+    <p>Разрешить cookie Google и Яндекс Метрики для оценки рекламы, а также запись действий на сайте в Вебвизоре? <a href="privacy/#google">Подробнее</a></p>
+    <div>
+      <button type="button" value="denied">Отказаться</button>
+      <button type="button" value="granted">Разрешить</button>
+    </div>
+  </aside>
 </main>
 <footer class="wrap">
   <div class="foot-brand">

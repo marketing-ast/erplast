@@ -11,15 +11,21 @@
         ad_user_data: value, ad_personalization: 'denied'
       });
     }
+    const measurementKey = 'erplast.measurement.v2';
     let measurementChoice;
-    try { measurementChoice = localStorage.getItem('erplast.measurement'); } catch {}
+    try {
+      measurementChoice = localStorage.getItem(measurementKey);
+      // A previous Google-only opt-in did not cover session recording.
+      if (!measurementChoice && localStorage.getItem('erplast.measurement') === 'denied') {
+        measurementChoice = 'denied';
+      }
+    } catch {}
     setMeasurementConsent('default', measurementChoice === 'granted' ? 'granted' : 'denied');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
-  <script>
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
     gtag('js', new Date());
   </script>
-  <script defer src="../measurement.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7NCPMH7"></script>
+  <script defer src="../measurement.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Почему дует из пластиковых окон в Астане — 5 причин | Erplast</title>
   <meta name="description" content="Как отличить перекос створки от износа уплотнителя, найти проблему у подоконника и понять, когда регулировка не поможет. Памятка Erplast для жителей Астаны.">
@@ -54,7 +60,7 @@
         "@id": "https://erplast.kz/#erplast",
         "name": "Erplast",
         "url": "https://erplast.kz/",
-        "logo": "https://erplast.kz/assets/sign.svg",
+        "logo": "https://erplast.kz/assets/erplast-logo.png",
         "telephone": "+77783457662",
         "areaServed": {
           "@type": "City",
@@ -95,7 +101,10 @@
     ]
   }
   </script>
-  <link rel="icon" href="../assets/sign.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/assets/sign.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../reading.css">
 </head>
@@ -180,7 +189,7 @@
     </article>
   </div>
   <aside class="wrap measurement" aria-label="Настройки cookie" hidden>
-    <p>Разрешить Google использовать cookie для оценки рекламы и переходов к звонку и WhatsApp? <a href="../privacy/#google">Подробнее</a></p>
+    <p>Разрешить cookie Google и Яндекс Метрики для оценки рекламы, а также запись действий на сайте в Вебвизоре? <a href="../privacy/#google">Подробнее</a></p>
     <div>
       <button type="button" value="denied">Отказаться</button>
       <button type="button" value="granted">Разрешить</button>
